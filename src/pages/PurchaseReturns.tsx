@@ -51,7 +51,7 @@ export function PurchaseReturns() {
         api.get<any[]>('/api/data/purchase_returns'),
         api.get<any[]>('/api/data/purchase_orders'),
         api.get<any[]>('/api/data/suppliers'),
-        api.get<any[]>('/api/data/products?limit=10000'),
+        api.get<any[]>('/api/data/products?limit=1000000'),
         api.get<any[]>('/api/data/payment_accounts'),
         api.get<any[]>('/api/data/purchase_items'),
         api.get<any[]>('/api/data/brands'),

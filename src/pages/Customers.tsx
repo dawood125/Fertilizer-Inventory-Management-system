@@ -185,7 +185,7 @@ export function Customers() {
               total: openingDue,
               payment_status: newPaymentStatus,
             });
-            const allItems = await api.get<any[]>('/api/data/order_items').catch(() => []);
+            const allItems = await api.get<any[]>(`/api/data/order_items?order_id=${encodeURIComponent(obOrder.id)}&limit=1000000`).catch(() => []);
             const obItem = (allItems || []).find((it) => it.order_id === obOrder.id);
             if (obItem) {
               await api.put(`/api/data/order_items/${obItem.id}`, {

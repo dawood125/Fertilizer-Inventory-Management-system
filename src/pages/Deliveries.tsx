@@ -99,7 +99,7 @@ export function Deliveries() {
       });
 
       if (data.order_id) {
-        const allOrderItems = await api.get<any[]>('/api/data/order_items');
+        const allOrderItems = await api.get<any[]>(`/api/data/order_items?order_id=${encodeURIComponent(data.order_id)}&limit=1000000`);
         const orderItems = (allOrderItems || []).filter((it) => it.order_id === data.order_id);
         for (const it of orderItems) {
           await api.post('/api/data/delivery_items', {

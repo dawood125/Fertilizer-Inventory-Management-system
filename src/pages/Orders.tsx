@@ -96,10 +96,13 @@ export function Orders() {
 
   const openView = async (order: Order) => {
     try {
+      // Load only this bill's lines and payments, so old bills never depend on
+      // how many lines exist in the whole database.
+      const oid = encodeURIComponent(order.id);
       const [allItems, allPayments, products] = await Promise.all([
-        api.get<OrderItem[]>('/api/data/order_items'),
-        api.get<OrderPayment[]>('/api/data/order_payments'),
-        api.get<Product[]>('/api/data/products?limit=10000'),
+        api.get<OrderItem[]>(`/api/data/order_items?order_id=${oid}&limit=1000000`),
+        api.get<OrderPayment[]>(`/api/data/order_payments?order_id=${oid}&limit=1000000`),
+        api.get<Product[]>('/api/data/products?limit=1000000'),
       ]);
       const productMap = new Map((products || []).map((p) => [p.id, p]));
       const items = (allItems || [])
@@ -123,7 +126,7 @@ export function Orders() {
     try {
       let items = order.items || [];
       if (!items.length) {
-        const allItems = await api.get<OrderItem[]>('/api/data/order_items');
+        const allItems = await api.get<OrderItem[]>(`/api/data/order_items?order_id=${encodeURIComponent(order.id)}&limit=1000000`);
         items = (allItems || []).filter((i) => i.order_id === order.id);
       }
       for (const item of items) {

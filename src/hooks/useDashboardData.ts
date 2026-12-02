@@ -540,7 +540,7 @@ export function useDashboardData() {
         api.get<any[]>('/api/data/orders'),
         api.get<any[]>('/api/data/order_items'),
         api.get<any[]>('/api/data/customers'),
-        api.get<any[]>('/api/data/products?limit=10000'),
+        api.get<any[]>('/api/data/products?limit=1000000'),
         api.get<any[]>('/api/data/payment_accounts'),
         api.get<any[]>('/api/data/expenses'),
         api.get<any[]>('/api/data/purchase_orders'),

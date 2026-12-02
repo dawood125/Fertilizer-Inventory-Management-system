@@ -54,7 +54,7 @@ export function Finance() {
     try {
       const [a, t] = await Promise.all([
         api.get<any[]>('/api/data/payment_accounts'),
-        api.get<any[]>('/api/data/transactions?limit=1000'),
+        api.get<any[]>('/api/data/transactions?limit=1000000'),
       ]);
       setAccounts(a || []);
       setTransactions(

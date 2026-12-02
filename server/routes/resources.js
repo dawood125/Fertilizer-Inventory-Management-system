@@ -253,7 +253,10 @@ export function createResourceRouter() {
     const cfg = TABLES[key];
     if (!cfg) return res.status(404).json({ error: 'Unknown resource' });
     const table = cfg.table || key;
-    const limit = Math.min(Number(req.query.limit) || 10000, 50000);
+    // No small default cap: lists used to stop at 10,000 rows, so new bills
+    // showed no items once a shop passed 10,000 bill lines.
+    const MAX_ROWS = 1000000;
+    const limit = Math.min(Number(req.query.limit) || MAX_ROWS, MAX_ROWS);
     const order = cfg.orderBy.includes(' ') ? cfg.orderBy : `${cfg.orderBy} ASC`;
 
     let sql = `SELECT * FROM ${table}`;

@@ -152,7 +152,7 @@ export function POS({ navigate: _navigate }: { navigate: (path: string) => void 
   const loadData = useCallback(async () => {
     try {
       const [p, c, held, cats, bList] = await Promise.all([
-        api.get<Product[]>('/api/data/products?limit=10000'),
+        api.get<Product[]>('/api/data/products?limit=1000000'),
         api.get<Customer[]>('/api/data/customers'),
         api.get<any[]>('/api/data/held_orders').catch(() => []),
         api.get<any[]>('/api/data/categories').catch(() => []),
@@ -192,7 +192,7 @@ export function POS({ navigate: _navigate }: { navigate: (path: string) => void 
       }
       try {
         const rows = await api.get<CustomerProductPrice[]>(
-          `/api/data/customer_product_prices?customer_id=${encodeURIComponent(selectedCustomerId)}&limit=50000`
+          `/api/data/customer_product_prices?customer_id=${encodeURIComponent(selectedCustomerId)}&limit=1000000`
         );
         if (cancelled) return;
         const map: Record<string, CustomerProductPrice> = {};
@@ -476,7 +476,7 @@ export function POS({ navigate: _navigate }: { navigate: (path: string) => void 
 
     let freshProducts = products;
     try {
-      const latestProds = await api.get<Product[]>('/api/data/products?limit=10000');
+      const latestProds = await api.get<Product[]>('/api/data/products?limit=1000000');
       if (latestProds && Array.isArray(latestProds)) {
         setProducts(latestProds);
         freshProducts = latestProds;

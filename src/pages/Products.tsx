@@ -68,7 +68,7 @@ export function Products() {
     setLoading(true);
     try {
       const [pRes, cRes, bRes, coRes] = await Promise.all([
-        api.get<Product[]>('/api/data/products?limit=10000'),
+        api.get<Product[]>('/api/data/products?limit=1000000'),
         api.get<Category[]>('/api/data/categories'),
         api.get<Brand[]>('/api/data/brands'),
         api.get<Company[]>('/api/data/companies'),

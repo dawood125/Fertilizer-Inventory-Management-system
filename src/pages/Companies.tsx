@@ -40,7 +40,7 @@ export function Companies() {
   const openView = async (c: Company) => {
     try {
       const [allProducts, allSuppliers] = await Promise.all([
-        api.get<any[]>('/api/data/products?limit=10000'),
+        api.get<any[]>('/api/data/products?limit=1000000'),
         api.get<any[]>('/api/data/suppliers'),
       ]);
       const products = (allProducts || []).filter((p) => p.company_id === c.id).map((p) => ({

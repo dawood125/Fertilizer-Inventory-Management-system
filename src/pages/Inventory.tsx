@@ -395,7 +395,7 @@ export function StockManagement() {
     setLoading(true);
     try {
       const [p, m] = await Promise.all([
-        api.get<Product[]>('/api/data/products?limit=10000'),
+        api.get<Product[]>('/api/data/products?limit=1000000'),
         api.get<StockMovement[]>('/api/data/stock_movements'),
       ]);
       const productList = (p || []).sort((a, b) => a.name.localeCompare(b.name));
@@ -615,7 +615,7 @@ export function Barcodes() {
 
   const load = useCallback(async () => {
     try {
-      const data = await api.get<Product[]>('/api/data/products?limit=10000');
+      const data = await api.get<Product[]>('/api/data/products?limit=1000000');
       setProducts((data || []).sort((a, b) => a.name.localeCompare(b.name)));
     } catch {
       setProducts([]);

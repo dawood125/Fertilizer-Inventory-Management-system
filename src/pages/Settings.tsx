@@ -557,7 +557,7 @@ function BackupSettings() {
       const backup: any = { _meta: { version: 2, exported_at: new Date().toISOString(), preserve_ids: true } };
       for (const t of tables) {
         try {
-          backup[t] = await api.get(`/api/data/${t}?limit=50000`) || [];
+          backup[t] = await api.get(`/api/data/${t}?limit=1000000`) || [];
         } catch {
           backup[t] = [];
         }

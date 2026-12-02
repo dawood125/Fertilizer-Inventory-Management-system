@@ -33,7 +33,7 @@ export function Batches() {
     try {
       const [b, p] = await Promise.all([
         api.get<ProductBatch[]>('/api/data/product_batches'),
-        api.get<Product[]>('/api/data/products?limit=10000'),
+        api.get<Product[]>('/api/data/products?limit=1000000'),
       ]);
       const productList = (p || []).sort((a, b) => a.name.localeCompare(b.name));
       const productMap = new Map(productList.map((x) => [x.id, x]));

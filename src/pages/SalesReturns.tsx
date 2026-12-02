@@ -85,11 +85,11 @@ export function SalesReturns() {
     setLoading(true);
     try {
       const [r, o, oi, p, c, acc, b] = await Promise.all([
-        api.get<any[]>('/api/data/sales_returns?limit=1000'),
-        api.get<any[]>('/api/data/orders?limit=1000'),
-        api.get<any[]>('/api/data/order_items?limit=5000'),
-        api.get<any[]>('/api/data/products?limit=10000'),
-        api.get<any[]>('/api/data/customers?limit=1000'),
+        api.get<any[]>('/api/data/sales_returns?limit=1000000'),
+        api.get<any[]>('/api/data/orders?limit=1000000'),
+        api.get<any[]>('/api/data/order_items?limit=1000000'),
+        api.get<any[]>('/api/data/products?limit=1000000'),
+        api.get<any[]>('/api/data/customers?limit=1000000'),
         api.get<any[]>('/api/data/payment_accounts'),
         api.get<any[]>('/api/data/brands'),
       ]);

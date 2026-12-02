@@ -711,7 +711,7 @@ function CreatePOModal({ open, onClose, onCreated }: { open: boolean; onClose: (
     if (open) {
       Promise.all([
         api.get<Supplier[]>('/api/data/suppliers'),
-        api.get<Product[]>('/api/data/products?limit=10000'),
+        api.get<Product[]>('/api/data/products?limit=1000000'),
         api.get<Brand[]>('/api/data/brands'),
         api.get<Category[]>('/api/data/categories').catch(() => []),
       ]).then(([s, p, b, c]) => {
